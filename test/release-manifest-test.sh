@@ -11,6 +11,8 @@ mkdir -p "$work/packages" "$work/pkgroot"
 package_count=0
 for package in "$ROOT"/pkgbuilds/*; do
   [[ -f $package/PKGBUILD ]] || continue
+  # A skip_build package is held out of the wave, so no release carries it.
+  jq -e '.skip_build == true' "$package/.omarchy/package.json" >/dev/null 2>&1 && continue
   name=${package##*/}
   package_count=$((package_count + 1))
   mkdir -p "$work/pkgroot/$name"

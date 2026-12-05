@@ -2,20 +2,20 @@
 
 pkgname=hypxrland-stack
 pkgver=1.1.0
-pkgrel=12
+pkgrel=13
 pkgdesc='Complete HypXRland runtime stack for Arch Linux'
 arch=('any')
 url='https://github.com/AndrewGaspar/Hyprland'
 license=('MIT')
 depends=(
-  'hypxrland>=0.56.2.r475.g0af4a4fa2-1'
-  'hypxrcompose>=0.20260820.1.gf75ccd4ec-11'
-  'hypxrhud>=0.20260816.1.gf96d0e794-11'
-  'hypxrpaper>=0.20260704.1.g5cae848cd-12'
-  'hypxrva>=0.20260803.1.gbba2c5f8b-12'
-  'hypxrvoice>=0.20260812.1.g7ce7d33b2-11'
-  'hypxrvoice-model-base-en>=1.0.0-12'
-  'wivrn-hypxr>=26.6.2.20260820.1.g3729c7b31-11'
+  'hypxrland>=0.57.2.r502.gbd3fbb5d8-1'
+  'hypxrcompose>=0.20260820.1.gf75ccd4ec-12'
+  'hypxrhud>=0.20260816.1.gf96d0e794-12'
+  'hypxrpaper>=0.20260704.1.g5cae848cd-13'
+  'hypxrva>=0.20260803.1.gbba2c5f8b-13'
+  'hypxrvoice>=0.20260812.1.g7ce7d33b2-12'
+  'hypxrvoice-model-base-en>=1.0.0-13'
+  'wivrn-hypxr>=26.6.2.20260820.1.g3729c7b31-12'
 )
 optdepends=('monado-xreal: private OpenXR runtime for XREAL Air headsets')
 source=('README.md' 'LICENSE')

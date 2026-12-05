@@ -2,7 +2,7 @@
 
 pkgname=hypxrland-omarchy
 pkgver=1.1.0
-pkgrel=12
+pkgrel=13
 pkgdesc='Omarchy XR session installed beside the stable Omarchy session'
 arch=('any')
 url='https://github.com/AndrewGaspar/Hyprland'
@@ -16,11 +16,11 @@ license=('MIT')
 # built for HypXRland; the stock one only loads into stock Hyprland.
 depends=(
   'hypxrland-stack'
-  'monado-xreal>=25.1.0.20261102.2.g6a22af15e-1'
+  'monado-xreal>=25.1.0.20261102.2.g6a22af15e-2'
   'omarchy-hyprland-titlebars-hypxr'
-  'omarchy>=4.0.0'
-  'omarchy<4.6'
-  'xreal-ctl>=0.20261119.1.g0af4a4fa2-1'
+  'omarchy>=4.6.0'
+  'omarchy<4.7'
+  'xreal-ctl>=0.20261204.1.gbd3fbb5d8-1'
 )
 makedepends=('desktop-file-utils')
 source=(

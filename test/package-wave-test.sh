@@ -108,24 +108,24 @@ rg -q 'resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base\.en\.bin' \
 # The aquamarine 0.15.0 (libaquamarine.so=14) rebuild of hypxrland re-versioned
 # the whole wave for that reason.
 declare -A expected_pkgrel=(
-  [hyprpad]=1
-  [hyprshare]=2
-  [hypxr-keyring]=1
-  [hypxrcompose]=11
-  [hypxrhud]=11
+  [hyprpad]=2
+  [hyprshare]=1
+  [hypxr-keyring]=2
+  [hypxrcompose]=12
+  [hypxrhud]=12
   [hypxrland]=1
-  [hypxrland-legacy-config]=11
-  [hypxrland-omarchy]=12
-  [hypxrland-stack]=12
-  [hypxrpaper]=12
-  [hypxrva]=12
-  [hypxrvoice]=11
-  [hypxrvoice-model-base-en]=12
-  [monado-xreal]=1
-  [omarchy-hyprland-titlebars-hypxr]=4
-  [voxtype-hypxr]=10
-  [wivrn-hypxr]=11
-  [xdg-desktop-portal-hyprland-hypxr]=2
+  [hypxrland-legacy-config]=12
+  [hypxrland-omarchy]=13
+  [hypxrland-stack]=13
+  [hypxrpaper]=13
+  [hypxrva]=13
+  [hypxrvoice]=12
+  [hypxrvoice-model-base-en]=13
+  [monado-xreal]=2
+  [omarchy-hyprland-titlebars-hypxr]=1
+  [voxtype-hypxr]=11
+  [wivrn-hypxr]=12
+  [xdg-desktop-portal-hyprland-hypxr]=3
   [xreal-ctl]=1
 )
 for package in "${packages[@]}"; do
@@ -134,14 +134,14 @@ for package in "${packages[@]}"; do
 done
 
 expected_stack_deps=(
-  'hypxrland>=0.56.2.r475.g0af4a4fa2-1'
-  'hypxrcompose>=0.20260820.1.gf75ccd4ec-11'
-  'hypxrhud>=0.20260816.1.gf96d0e794-11'
-  'hypxrpaper>=0.20260704.1.g5cae848cd-12'
-  'hypxrva>=0.20260803.1.gbba2c5f8b-12'
-  'hypxrvoice>=0.20260812.1.g7ce7d33b2-11'
-  'hypxrvoice-model-base-en>=1.0.0-12'
-  'wivrn-hypxr>=26.6.2.20260820.1.g3729c7b31-11'
+  'hypxrland>=0.57.2.r502.gbd3fbb5d8-1'
+  'hypxrcompose>=0.20260820.1.gf75ccd4ec-12'
+  'hypxrhud>=0.20260816.1.gf96d0e794-12'
+  'hypxrpaper>=0.20260704.1.g5cae848cd-13'
+  'hypxrva>=0.20260803.1.gbba2c5f8b-13'
+  'hypxrvoice>=0.20260812.1.g7ce7d33b2-12'
+  'hypxrvoice-model-base-en>=1.0.0-13'
+  'wivrn-hypxr>=26.6.2.20260820.1.g3729c7b31-12'
 )
 mapfile -t actual_stack_deps < <(
   cd pkgbuilds/hypxrland-stack
@@ -192,7 +192,7 @@ for hud_doc in keys-overlay.md cmd-ticker.md battery-wivrn.md; do
 done
 
 legacy_package=pkgbuilds/hypxrland-legacy-config
-[[ $(cd "$legacy_package" && bash -c 'source PKGBUILD; printf "%s-%s" "$pkgver" "$pkgrel"') == "4.0.0-11" ]]
+[[ $(cd "$legacy_package" && bash -c 'source PKGBUILD; printf "%s-%s" "$pkgver" "$pkgrel"') == "4.0.0-12" ]]
 mapfile -t legacy_dependencies < <(
   cd "$legacy_package"
   bash -c 'source PKGBUILD; printf "%s\n" "${depends[@]}"'
@@ -214,8 +214,8 @@ for package in "${packages[@]}"; do
   fi
 done
 
-rg -q "'omarchy>=4\.0\.0'" pkgbuilds/hypxrland-omarchy/PKGBUILD
-rg -q "'omarchy<4\.6'" pkgbuilds/hypxrland-omarchy/PKGBUILD
+rg -q "'omarchy>=4\.6\.0'" pkgbuilds/hypxrland-omarchy/PKGBUILD
+rg -q "'omarchy<4\.7'" pkgbuilds/hypxrland-omarchy/PKGBUILD
 # Monado's flight recorder compresses with zstd, and its helper scripts land
 # where xreal-capture searches.
 rg -qx "  'zstd'" pkgbuilds/monado-xreal/PKGBUILD
@@ -343,6 +343,8 @@ mapfile -t hyprshare_depends < <(cd "${hyprshare%/PKGBUILD}" && bash -c 'source 
 mapfile -t hyprshare_makedepends < <(cd "${hyprshare%/PKGBUILD}" && bash -c 'source PKGBUILD; printf "%s\n" "${makedepends[@]}"')
 printf '%s\n' "${hyprshare_depends[@]}" | grep -Fxq "hypxrland=$hypxrland_version"
 printf '%s\n' "${hyprshare_makedepends[@]}" | grep -Fxq "hypxrland-headers=$hypxrland_version"
+# The Makefile derives HYPRLAND_VERSION from hyprland.pc; prepare() checks it.
+rg -qF 'print-hyprland-version' "$hyprshare"
 rg -qF '_pc_dir=/usr/lib/hypxrland/pkgconfig' "$hyprshare"
 rg -qF 'make HYPRLAND_PC_DIR=$_pc_dir GLAZE_INCLUDE=' "$hyprshare"
 rg -qF '"$pkgdir/usr/lib/hypxrland/plugins/$pkgname/$pkgname.so"' "$hyprshare"
@@ -373,7 +375,7 @@ xreal_commit=$(pkgbuild_value xreal-ctl '"$_commit"')
 [[ $(pkgbuild_value xreal-ctl '"${source[0]}"') == "$(pkgbuild_value hypxrland '"${source[0]}"')" ]]
 [[ $(pkgbuild_value xreal-ctl '"${sha256sums[0]}"') == "$(pkgbuild_value hypxrland '"${sha256sums[0]}"')" ]]
 (( $(pkgbuild_value xreal-ctl '"${#source[@]}"') == 1 ))
-[[ $(pkgbuild_value xreal-ctl '"$pkgver"') == "0.20261119.1.g${xreal_commit:0:9}" ]]
+[[ $(pkgbuild_value xreal-ctl '"$pkgver"') == "0.20261204.1.g${xreal_commit:0:9}" ]]
 [[ $(pkgbuild_value xreal-ctl '"$url"') == "$(pkgbuild_value hypxrland '"$url"')" ]]
 mapfile -t xreal_depends < <(pkgbuild_value xreal-ctl '"${depends[@]}"')
 [[ ${xreal_depends[*]} == "glibc hidapi" ]]

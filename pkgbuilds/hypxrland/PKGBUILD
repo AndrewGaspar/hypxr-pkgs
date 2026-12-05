@@ -4,7 +4,7 @@ pkgbase=hypxrland
 # hypxrland-headers comes out of the same build: a plugin only loads into the
 # exact compositor build whose headers it was compiled against.
 pkgname=(hypxrland hypxrland-headers)
-pkgver=0.56.2.r475.g0af4a4fa2
+pkgver=0.57.2.r502.gbd3fbb5d8
 pkgrel=1
 pkgdesc='Hyprland-based spatial OpenXR compositor installed beside stable Hyprland'
 arch=('x86_64')
@@ -16,7 +16,7 @@ license=(
   'LGPL-2.1-or-later'
 )
 depends=(
-  'aquamarine'
+  'aquamarine>=0.16.0'
   'libaquamarine.so'
   'cairo'
   'libgcc'
@@ -27,19 +27,21 @@ depends=(
   'glibc'
   'glslang'
   'hwdata'
-  'hyprcursor'
+  'hyprcursor>=0.1.14'
   'libhyprcursor.so'
-  'hyprgraphics'
+  'hyprgraphics>=0.7.0'
   'libhyprgraphics.so'
-  'hyprland>=0.56.2'
-  'hyprland<0.57'
+  'hyprland>=0.57.2'
+  'hyprland<0.58'
   'hyprlang'
   'libhyprlang.so'
-  'hyprutils'
+  'hyprutils>=0.14.4'
   'libhyprutils.so'
   'hyprwire'
   'libhyprwire.so'
   'lcms2'
+  'libcanberra'
+  'libcanberra.so'
   'libdisplay-info'
   'libdrm'
   'libglvnd'
@@ -85,7 +87,7 @@ depends=(
 )
 makedepends=(
   'cmake'
-  'hyprland-protocols'
+  'hyprland-protocols>=0.8.0'
   'hyprwayland-scanner'
   'meson'
   'ninja'
@@ -96,7 +98,7 @@ makedepends=(
 )
 options=('!debug')
 
-_commit=0af4a4fa202d59ed2fc66fca94f9acfd35509a2f
+_commit=bd3fbb5d8852da16937a072d340c5571766cb160
 _glaze_commit=b518eec7a22e56ffa238b072c07f47efa7cea97f
 _udis86_commit=5336633af70f3917760a6d441ff02d93477b0c86
 source=(
@@ -106,7 +108,7 @@ source=(
   'hypxrland-session'
   'README.package.md'
 )
-sha256sums=('2ef67c0c8cdffe4b03d68b018fb83b43a2540b989b345c91937675b84ace5335'
+sha256sums=('da36eb2009a30df8fe6fdc609b22a11905e49d52452d11f5bbf4a7823b384dcf'
             '0d108903feb443df316fb53eaec2fd6c1c6d96b368562ad830debc5c6c29c304'
             '2f459fafa19535ef1be417bf7614e4f92475e5787d7ba76df20287cc29d1b5a9'
             '6ed32e1dc75e5e983964e12bd746cc0e31003d07e193e5b598291b3f8be7cce9'
@@ -125,10 +127,10 @@ build() {
   export GIT_COMMIT_HASH=$_commit
   export GIT_BRANCH=hypxrland
   export GIT_COMMIT_MESSAGE="packaged HypXRland snapshot ${_commit:0:10}"
-  export GIT_COMMIT_DATE=2026-11-11
+  export GIT_COMMIT_DATE=2026-12-04
   export GIT_DIRTY=clean
-  export GIT_TAG="v0.56.2-469-g${_commit:0:10}"
-  export GIT_COMMITS=8130
+  export GIT_TAG="v0.57.2-502-g${_commit:0:10}"
+  export GIT_COMMITS=8517
 
   cmake -S "Hyprland-$_commit" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
@@ -174,8 +176,8 @@ package_hypxrland() {
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE.udis86"
   install -Dm644 "Hyprland-$_commit/protocols/wlr-foreign-toplevel-management-unstable-v1.xml" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE.HPND-sell-variant.xml"
-  install -Dm644 "Hyprland-$_commit/example/openxr.conf" \
-    "$pkgdir/usr/share/doc/$pkgname/openxr.conf"
+  install -Dm644 "Hyprland-$_commit/example/openxr.lua" \
+    "$pkgdir/usr/share/doc/$pkgname/openxr.lua"
   install -Dm644 "Hyprland-$_commit/docs/openxr/00-overview.md" \
     "$pkgdir/usr/share/doc/$pkgname/00-overview.md"
   install -Dm644 "Hyprland-$_commit/docs/openxr/05-configuration.md" \

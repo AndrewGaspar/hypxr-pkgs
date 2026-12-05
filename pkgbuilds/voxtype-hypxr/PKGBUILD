@@ -2,7 +2,7 @@
 
 pkgname=voxtype-hypxr
 pkgver=1.0.1.20260908.1.ga51308e84
-pkgrel=10
+pkgrel=11
 _upstream_version=1.0.1
 _voxtype_compat=1.0.1-1
 pkgdesc='Push-to-talk voice-to-text for Wayland with the Muse streaming engine (HypXR fork)'
@@ -114,6 +114,14 @@ build() {
     --bin voxtype-audio-bridge
 }
 
+# The build script writes the man pages to its OUT_DIR. Cargo before Rust 1.100
+# puts that at target/release/build/voxtype-<hash>/out; 1.100's build-dir
+# layout puts it at target/release/build/voxtype/<hash>/out.
+_man_dir() {
+  find target/release/build -type d \
+    \( -path '*/voxtype-*/out/man' -o -path '*/voxtype/*/out/man' \) -print -quit
+}
+
 check() {
   cd "voxtype-$_commit"
   _cargo_env
@@ -136,7 +144,7 @@ check() {
   grep -Fxq 'ExecStart=/usr/bin/voxtype -q daemon' packaging/systemd/voxtype.service
   grep -Fxq 'module voxtype-shared' quickshell/voxtype-shared/qmldir
   grep -q 'primary_only' docs/CONFIGURATION.md
-  [[ -n $(find target/release/build -type d -path '*/voxtype-*/out/man' -print -quit) ]]
+  [[ -n $(_man_dir) ]]
 }
 
 package() {
@@ -174,7 +182,7 @@ package() {
   done)
 
   local man_dir
-  man_dir=$(find target/release/build -type d -path '*/voxtype-*/out/man' -print -quit)
+  man_dir=$(_man_dir)
   install -Dm644 "$man_dir"/*.1 -t "$pkgdir/usr/share/man/man1"
 
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
