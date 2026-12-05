@@ -166,14 +166,6 @@ check() {
 }
 
 package_hypxrland() {
-  # hyprshare 0.r8.gcd9340695 is built for the 0.56 compositor (it pins
-  # hypxrland=0.56.2.r475...) and doesn't build on 0.57, so this wave leaves it
-  # out. Replacing it lets `pacman -Syu --noconfirm` (omarchy update) drop the
-  # old build instead of failing on its exact hypxrland dependency. The bound
-  # is versioned so a hyprshare ported to 0.57 (pkgrel 3 or later) installs again.
-  replaces=('hyprshare<0.r8.gcd9340695-3')
-  conflicts=('hyprshare<0.r8.gcd9340695-3')
-
   install -Dm755 build/Hyprland "$pkgdir/usr/lib/hypxrland/Hyprland"
   install -Dm755 build/hyprctl/hyprctl "$pkgdir/usr/lib/hypxrland/hyprctl"
   install -Dm755 hypxrland-session "$pkgdir/usr/bin/hypxrland-session"

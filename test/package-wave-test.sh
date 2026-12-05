@@ -31,14 +31,8 @@ for package in "${packages[@]}"; do
   package_dir="pkgbuilds/$package"
   [[ -f $package_dir/PKGBUILD ]]
   [[ -f $package_dir/.omarchy/package.json ]]
-  if [[ $package == hyprshare ]]; then
-    # Held out of the 0.57 wave until it is ported (see its PKGBUILD).
-    jq -e '.source == "local" and .skip_build == true and length == 2' \
-      "$package_dir/.omarchy/package.json" >/dev/null
-  else
-    jq -e '.source == "local" and length == 1' \
-      "$package_dir/.omarchy/package.json" >/dev/null
-  fi
+  jq -e '.source == "local" and length == 1' \
+    "$package_dir/.omarchy/package.json" >/dev/null
   bash -n "$package_dir/PKGBUILD"
 
   actual_name=$(cd "$package_dir" && bash -c 'source PKGBUILD; printf "%s" "$pkgname"')
@@ -115,7 +109,7 @@ rg -q 'resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base\.en\.bin' \
 # the whole wave for that reason.
 declare -A expected_pkgrel=(
   [hyprpad]=2
-  [hyprshare]=2
+  [hyprshare]=1
   [hypxr-keyring]=2
   [hypxrcompose]=12
   [hypxrhud]=12
@@ -344,22 +338,13 @@ rg -qF '"$pkgdir/usr/lib/hypxrland/plugins/$_name/titlebars.so"' "$titlebars"
 rg -qF 'grep -aFq "$commit" build/titlebars.so' "$titlebars"
 rg -qx "  'omarchy-hyprland-titlebars-hypxr'" pkgbuilds/hypxrland-omarchy/PKGBUILD
 
-pkgbuild_value_early() { # <package> <expression>
-  (cd "pkgbuilds/$1" && bash -c "source PKGBUILD; printf '%s\n' $2")
-}
 hyprshare=pkgbuilds/hyprshare/PKGBUILD
 mapfile -t hyprshare_depends < <(cd "${hyprshare%/PKGBUILD}" && bash -c 'source PKGBUILD; printf "%s\n" "${depends[@]}"')
 mapfile -t hyprshare_makedepends < <(cd "${hyprshare%/PKGBUILD}" && bash -c 'source PKGBUILD; printf "%s\n" "${makedepends[@]}"')
-# hyprshare is held at its 0.56 build until ported to 0.57. hypxrland replaces
-# and conflicts with exactly the held build, so an upgrade drops it and a
-# ported build (pkgrel 3 or later) installs again.
-if ! jq -e '.skip_build == true' pkgbuilds/hyprshare/.omarchy/package.json >/dev/null; then
-  printf '%s\n' "${hyprshare_depends[@]}" | grep -Fxq "hypxrland=$hypxrland_version"
-  printf '%s\n' "${hyprshare_makedepends[@]}" | grep -Fxq "hypxrland-headers=$hypxrland_version"
-fi
-hyprshare_held="hyprshare<$(pkgbuild_value_early hyprshare '"$pkgver"')-3"
-rg -qxF "  replaces=('$hyprshare_held')" pkgbuilds/hypxrland/PKGBUILD
-rg -qxF "  conflicts=('$hyprshare_held')" pkgbuilds/hypxrland/PKGBUILD
+printf '%s\n' "${hyprshare_depends[@]}" | grep -Fxq "hypxrland=$hypxrland_version"
+printf '%s\n' "${hyprshare_makedepends[@]}" | grep -Fxq "hypxrland-headers=$hypxrland_version"
+# The Makefile derives HYPRLAND_VERSION from hyprland.pc; prepare() checks it.
+rg -qF 'print-hyprland-version' "$hyprshare"
 rg -qF '_pc_dir=/usr/lib/hypxrland/pkgconfig' "$hyprshare"
 rg -qF 'make HYPRLAND_PC_DIR=$_pc_dir GLAZE_INCLUDE=' "$hyprshare"
 rg -qF '"$pkgdir/usr/lib/hypxrland/plugins/$pkgname/$pkgname.so"' "$hyprshare"

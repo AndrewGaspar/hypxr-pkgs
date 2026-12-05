@@ -11,19 +11,11 @@
 #   hl.plugin.load("/usr/lib/hypxrland/plugins/hyprshare/hyprshare.so")
 # Every edge publish rebuilds the wave, so this follows each HypXRland
 # snapshot; the exact hypxrland dependency keeps the pair in step.
-#
-# HELD OUT OF THE WAVE: cd9340695 is built for the 0.56 compositor and doesn't
-# build on Hyprland 0.57 (moved headers, replaced HyprCtl API), so
-# .omarchy/package.json sets skip_build and the 0.57 edge wave doesn't publish
-# it; hypxrland replaces builds older than 0.r8.gcd9340695-3 so upgrades drop
-# it. It returns once ported to 0.57: bump _commit/pkgver here (pkgrel >= 3 if
-# pkgver stays), pin the wave's hypxrland, drop skip_build, and restore the
-# hypxrland-stack optdepends line.
 
 pkgname=hyprshare
-_commit=cd93406952ff18656b64da41707667326be789c9
-pkgver=0.r8.gcd9340695
-pkgrel=2
+_commit=acfd6deb881f862422f12883650b00d9a7154e6f
+pkgver=0.r14.gacfd6deb8
+pkgrel=1
 pkgdesc='Switch what a screenshare shows without restarting it, for HypXRland'
 arch=('x86_64')
 url='https://github.com/AndrewGaspar/hyprshare'
@@ -34,15 +26,15 @@ depends=(
   'libstdc++'
   'lua'
   'wayland'
-  'hypxrland=0.56.2.r475.g0af4a4fa2-1'
+  'hypxrland=0.57.2.r502.gbd3fbb5d8-1'
 )
 makedepends=(
-  'hypxrland-headers=0.56.2.r475.g0af4a4fa2-1'
+  'hypxrland-headers=0.57.2.r502.gbd3fbb5d8-1'
   'pkgconf'
 )
 options=('!lto' '!debug')
 source=("$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('69be6b080fadb8c95b6bb32d46a564301388cf4ab997f1f0dc51523b06757b3e')
+sha256sums=('a8a1a6da877081837fef0469160e18c4bd15f79e280de15bc4e26027779ac2c9')
 
 _pc_dir=/usr/lib/hypxrland/pkgconfig
 
@@ -60,11 +52,10 @@ _plugin_so() {
 
 prepare() {
   cd "$pkgname-$_commit"
-  # The Makefile hardcodes the compositor's HYPRLAND_VERSION define; it must
-  # match the headers, or a new HypXRland release needs a new hyprshare.
-  local version
-  version=$(PKG_CONFIG_PATH=$_pc_dir pkg-config --modversion hyprland)
-  grep -Fq "'-DHYPRLAND_VERSION=\"$version\"'" Makefile
+  # The Makefile takes the compositor's HYPRLAND_VERSION define from
+  # HypXRland's hyprland.pc; make sure it resolves to the headers' version.
+  [[ $(make -s HYPRLAND_PC_DIR=$_pc_dir print-hyprland-version) == \
+    "$(PKG_CONFIG_PATH=$_pc_dir pkg-config --modversion hyprland)" ]]
 }
 
 build() {

@@ -17,13 +17,7 @@ depends=(
   'hypxrvoice-model-base-en>=1.0.0-13'
   'wivrn-hypxr>=26.6.2.20260820.1.g3729c7b31-12'
 )
-optdepends=(
-  'monado-xreal: private OpenXR runtime for XREAL Air headsets'
-  # hyprshare is out of the 0.57 wave until it is ported to Hyprland 0.57.
-  # When it is, bump pkgbuilds/hyprshare to the port, drop its skip_build,
-  # and add it back here:
-  # 'hyprshare: switch what a screenshare shows without restarting it'
-)
+optdepends=('monado-xreal: private OpenXR runtime for XREAL Air headsets')
 source=('README.md' 'LICENSE')
 sha256sums=(
   'e1c98be3de211b2b29cdadd94ffa925b5362e805d2232ae81d8731db4e4449cd'
