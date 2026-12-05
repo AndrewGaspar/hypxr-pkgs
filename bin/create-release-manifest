@@ -84,7 +84,8 @@ BUILD_ROOT=$BUILD_ROOT
 PKGBUILDS_DIR="$BUILD_ROOT/pkgbuilds"
 source "$BUILD_ROOT/helpers/package-metadata.sh"
 
-mapfile -t expected_pkgbases < <(packages_for_mirror "$MIRROR")
+# A skip_build package is held out of the wave, so no release carries it.
+mapfile -t expected_pkgbases < <(packages_for_unscoped_build "$MIRROR")
 mapfile -t package_files < <(find "$DIRECTORY" -maxdepth 1 -type f -name '*.pkg.tar.zst' -print | sort)
 
 (( ${#package_files[@]} > 0 )) || { echo "No package archives found in $DIRECTORY" >&2; exit 1; }
