@@ -16,8 +16,8 @@
 
 pkgname=omarchy-hyprland-titlebars-hypxr
 _name=omarchy-hyprland-titlebars
-pkgver=0.2.2
-pkgrel=4
+pkgver=0.7.4
+pkgrel=1
 pkgdesc="Titlebars for Omarchy's floating workspaces, built for HypXRland"
 arch=('x86_64')
 url='https://github.com/omacom/omarchy-hyprland-titlebars'
@@ -28,17 +28,17 @@ depends=(
   'libstdc++'
   'hyprlang'
   'hyprutils'
-  'hypxrland=0.56.2.r475.g0af4a4fa2-1'
+  'hypxrland=0.57.2.r502.gbd3fbb5d8-1'
   'omarchy-hyprland-titlebars'
 )
 makedepends=(
   'cmake'
-  'hypxrland-headers=0.56.2.r475.g0af4a4fa2-1'
+  'hypxrland-headers=0.57.2.r502.gbd3fbb5d8-1'
   'pkgconf'
 )
 options=('!lto' '!debug')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('98a2c43024b7e72dbe97620e6560b5e59d5b02eb25c5fd806586a6efacc7e23e')
+sha256sums=('cbb0d260447143253cd3979204e6168ffa598341cc70525a5d69233039df3dee')
 
 build() {
   # Only HypXRland's pkg-config file: stock hyprland's /usr/share/pkgconfig

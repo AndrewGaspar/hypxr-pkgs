@@ -68,6 +68,9 @@ package on each publish, so these plugins follow every HypXRland snapshot.
 `hyprshare` is the second: it switches what a screenshare shows without
 restarting the share. Load it from `hyprland-xr.lua` with
 `hl.plugin.load("/usr/lib/hypxrland/plugins/hyprshare/hyprshare.so")`.
+It is held out of the Hyprland 0.57 wave until it is ported (its
+`.omarchy/package.json` sets `skip_build`); upgrading to that wave removes the
+0.56 build, because `hypxrland` replaces it.
 
 `xdg-desktop-portal-hyprland-hypxr` is xdg-desktop-portal-hyprland 1.4.1 with
 the HypXR screensharing fixes. It works in both the stock and the XR session.
