@@ -241,8 +241,19 @@ omarchy update
 omarchy pkg add hypxrland-omarchy
 ```
 
-Test the XR hardware after installation, then log out and confirm that the
-stock Omarchy session still starts. Begin replacing this temporary trust root
+Omarchy 4.6 logs in without a session picker, so choose what login starts:
+
+```bash
+omarchy-xr-default on      # HypXRland
+omarchy-xr-default off     # stock Hyprland
+omarchy-xr-default status
+```
+
+The choice is per user and applies at the next login. If the XR build does not
+run, or the package is removed, login starts stock Hyprland.
+
+Test the XR hardware after installation, then switch it off, log in again, and
+confirm that the stock Omarchy session still starts. Begin replacing this temporary trust root
 by October 19, 2026. The signing key and production R2 token expire on November
 18, 2026. Replace them before onboarding users outside the controlled dogfood
 group. Never publish a bootstrap script with placeholder trust data.

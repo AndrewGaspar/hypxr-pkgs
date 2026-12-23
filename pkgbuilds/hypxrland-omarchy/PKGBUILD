@@ -1,8 +1,8 @@
 # Maintainer: Andrew Gaspar
 
 pkgname=hypxrland-omarchy
-pkgver=1.1.0
-pkgrel=13
+pkgver=1.2.0
+pkgrel=1
 pkgdesc='Omarchy XR session installed beside the stable Omarchy session'
 arch=('any')
 url='https://github.com/AndrewGaspar/Hyprland'
@@ -16,17 +16,19 @@ license=('MIT')
 # built for HypXRland; the stock one only loads into stock Hyprland.
 depends=(
   'hypxrland-stack'
-  'monado-xreal>=25.1.0.20261102.2.g6a22af15e-2'
+  'monado-xreal>=25.1.0.20261102.2.g6a22af15e-3'
   'omarchy-hyprland-titlebars-hypxr'
   'omarchy>=4.6.0'
   'omarchy<4.7'
-  'xreal-ctl>=0.20261204.1.gbd3fbb5d8-1'
+  'xreal-ctl>=0.20261204.1.gbd3fbb5d8-2'
 )
 makedepends=('desktop-file-utils')
 source=(
   'omarchy-xr.desktop'
   'omarchy-xr-session'
   'omarchy-setup-hypxrland'
+  'omarchy-xr-default'
+  'session-inner'
   'hyprland-xr.lua'
   'LICENSE'
 )
@@ -34,6 +36,8 @@ sha256sums=(
   'cc75fe4c50416b9697f71970a691cb08ae9854d45515b8a5076b388d490d6e10'
   '6b866ffa1586ce70a0c46de0b724fa4e6b69f9b3f5024800e545b802ec043f60'
   '9740907c9bfe613e8271dc48840c77218cfa0ccdfaca062910ac3b2bbd133908'
+  'be3bc45a2f03232c1aee0f48bf42a7aad474b74c4c85096bfa08f464b2e9c7d5'
+  'e3db2e82ca0834d869c6abe286524e7ebff7c0a3a8b56abfbf09dc58e0d62ec4'
   '65fb0fb1159451aa6634dca1852768c8c8315c27cf04681f18e3bd280154e2a9'
   '74d049fa7a0860aa2985a167b21c407e49c70eebf665813be444a7da2a16f0fe'
 )
@@ -41,6 +45,8 @@ sha256sums=(
 check() {
   bash -n omarchy-xr-session
   bash -n omarchy-setup-hypxrland
+  bash -n omarchy-xr-default
+  bash -n session-inner
   desktop-file-validate omarchy-xr.desktop
   grep -Fq 'require("hyprland")' hyprland-xr.lua
   grep -Fq 'openxr = {' hyprland-xr.lua
@@ -54,6 +60,10 @@ package() {
     "$pkgdir/usr/bin/omarchy-xr-session"
   install -Dm755 omarchy-setup-hypxrland \
     "$pkgdir/usr/bin/omarchy-setup-hypxrland"
+  install -Dm755 omarchy-xr-default \
+    "$pkgdir/usr/bin/omarchy-xr-default"
+  install -Dm755 session-inner \
+    "$pkgdir/usr/lib/hypxrland-omarchy/session-inner"
   install -Dm644 hyprland-xr.lua \
     "$pkgdir/usr/share/hypxrland/omarchy/hyprland-xr.lua"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

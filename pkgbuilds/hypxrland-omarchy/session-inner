@@ -1,0 +1,46 @@
+#!/bin/bash
+
+# The packaged XR compositor, without uwsm: Omarchy's login already wraps the
+# session in `uwsm start`. omarchy-xr-default points the login here.
+#
+# Every problem falls back to stock Hyprland. Greetd offers no session picker,
+# so an XR build that cannot start must never cost the user their desktop.
+
+stock=${HYPXRLAND_STOCK_START:-/usr/bin/start-hyprland}
+compositor=${HYPXRLAND_COMPOSITOR:-/usr/lib/hypxrland/Hyprland}
+setup=${HYPXRLAND_SETUP:-/usr/bin/omarchy-setup-hypxrland}
+
+fall_back() {
+  echo "hypxrland session: $1; starting stock Hyprland instead" >&2
+  exec "$stock"
+}
+
+config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
+lua_config="$config_dir/hyprland-xr.lua"
+legacy_config="$config_dir/hyprland-xr.conf"
+
+if [[ ! -e $lua_config && ! -L $lua_config && ! -r $legacy_config ]]; then
+  "$setup" || true
+fi
+
+if [[ -r $lua_config ]]; then
+  config=$lua_config
+elif [[ ! -e $lua_config && ! -L $lua_config && -r $legacy_config ]]; then
+  config=$legacy_config
+else
+  fall_back "XR configuration is not readable: $lua_config"
+fi
+
+# Catches a missing binary, a library soname bump and a truncated file.
+timeout -k 2 10 "$compositor" --version >/dev/null 2>&1 ||
+  fall_back "$compositor does not run"
+
+export HYPXRLAND_SESSION=1
+export PATH="/usr/lib/hypxrland:$PATH"
+export LIBVA_DRIVER_NAME=hypxr
+export LIBVA_DRIVERS_PATH="${HYPXRVA_DRIVERS_PATH:-/usr/lib/hypxrva}"
+# uwsm unsets the variables it finalized when the session ends, so they do not
+# leak into a stock session started from the same user manager.
+export UWSM_FINALIZE_VARNAMES="${UWSM_FINALIZE_VARNAMES:+$UWSM_FINALIZE_VARNAMES }HYPXRLAND_SESSION LIBVA_DRIVER_NAME LIBVA_DRIVERS_PATH"
+
+exec "$stock" --path "$compositor" -- --config "$config"

@@ -5,7 +5,7 @@ pkgbase=hypxrland
 # exact compositor build whose headers it was compiled against.
 pkgname=(hypxrland hypxrland-headers)
 pkgver=0.57.2.r502.gbd3fbb5d8
-pkgrel=1
+pkgrel=2
 pkgdesc='Hyprland-based spatial OpenXR compositor installed beside stable Hyprland'
 arch=('x86_64')
 url='https://github.com/AndrewGaspar/Hyprland'

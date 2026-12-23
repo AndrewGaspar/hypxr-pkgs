@@ -15,7 +15,7 @@
 pkgname=hyprshare
 _commit=acfd6deb881f862422f12883650b00d9a7154e6f
 pkgver=0.r14.gacfd6deb8
-pkgrel=1
+pkgrel=2
 pkgdesc='Switch what a screenshare shows without restarting it, for HypXRland'
 arch=('x86_64')
 url='https://github.com/AndrewGaspar/hyprshare'
@@ -26,10 +26,10 @@ depends=(
   'libstdc++'
   'lua'
   'wayland'
-  'hypxrland=0.57.2.r502.gbd3fbb5d8-1'
+  'hypxrland=0.57.2.r502.gbd3fbb5d8-2'
 )
 makedepends=(
-  'hypxrland-headers=0.57.2.r502.gbd3fbb5d8-1'
+  'hypxrland-headers=0.57.2.r502.gbd3fbb5d8-2'
   'pkgconf'
 )
 options=('!lto' '!debug')

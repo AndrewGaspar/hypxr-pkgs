@@ -108,25 +108,25 @@ rg -q 'resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base\.en\.bin' \
 # The aquamarine 0.15.0 (libaquamarine.so=14) rebuild of hypxrland re-versioned
 # the whole wave for that reason.
 declare -A expected_pkgrel=(
-  [hyprpad]=2
-  [hyprshare]=1
-  [hypxr-keyring]=2
-  [hypxrcompose]=12
-  [hypxrhud]=12
-  [hypxrland]=1
-  [hypxrland-legacy-config]=12
-  [hypxrland-omarchy]=13
-  [hypxrland-stack]=13
-  [hypxrpaper]=13
-  [hypxrva]=13
-  [hypxrvoice]=12
-  [hypxrvoice-model-base-en]=13
-  [monado-xreal]=2
-  [omarchy-hyprland-titlebars-hypxr]=1
-  [voxtype-hypxr]=11
-  [wivrn-hypxr]=12
-  [xdg-desktop-portal-hyprland-hypxr]=3
-  [xreal-ctl]=1
+  [hyprpad]=3
+  [hyprshare]=2
+  [hypxr-keyring]=3
+  [hypxrcompose]=13
+  [hypxrhud]=13
+  [hypxrland]=2
+  [hypxrland-legacy-config]=13
+  [hypxrland-omarchy]=1
+  [hypxrland-stack]=14
+  [hypxrpaper]=14
+  [hypxrva]=14
+  [hypxrvoice]=13
+  [hypxrvoice-model-base-en]=14
+  [monado-xreal]=3
+  [omarchy-hyprland-titlebars-hypxr]=2
+  [voxtype-hypxr]=12
+  [wivrn-hypxr]=13
+  [xdg-desktop-portal-hyprland-hypxr]=4
+  [xreal-ctl]=2
 )
 for package in "${packages[@]}"; do
   actual_pkgrel=$(cd "pkgbuilds/$package" && bash -c 'source PKGBUILD; printf "%s" "$pkgrel"')
@@ -134,14 +134,14 @@ for package in "${packages[@]}"; do
 done
 
 expected_stack_deps=(
-  'hypxrland>=0.57.2.r502.gbd3fbb5d8-1'
-  'hypxrcompose>=0.20260820.1.gf75ccd4ec-12'
-  'hypxrhud>=0.20260816.1.gf96d0e794-12'
-  'hypxrpaper>=0.20260704.1.g5cae848cd-13'
-  'hypxrva>=0.20260803.1.gbba2c5f8b-13'
-  'hypxrvoice>=0.20260812.1.g7ce7d33b2-12'
-  'hypxrvoice-model-base-en>=1.0.0-13'
-  'wivrn-hypxr>=26.6.2.20260820.1.g3729c7b31-12'
+  'hypxrland>=0.57.2.r502.gbd3fbb5d8-2'
+  'hypxrcompose>=0.20260820.1.gf75ccd4ec-13'
+  'hypxrhud>=0.20260816.1.gf96d0e794-13'
+  'hypxrpaper>=0.20260704.1.g5cae848cd-14'
+  'hypxrva>=0.20260803.1.gbba2c5f8b-14'
+  'hypxrvoice>=0.20260812.1.g7ce7d33b2-13'
+  'hypxrvoice-model-base-en>=1.0.0-14'
+  'wivrn-hypxr>=26.6.2.20260820.1.g3729c7b31-13'
 )
 mapfile -t actual_stack_deps < <(
   cd pkgbuilds/hypxrland-stack
@@ -192,7 +192,7 @@ for hud_doc in keys-overlay.md cmd-ticker.md battery-wivrn.md; do
 done
 
 legacy_package=pkgbuilds/hypxrland-legacy-config
-[[ $(cd "$legacy_package" && bash -c 'source PKGBUILD; printf "%s-%s" "$pkgver" "$pkgrel"') == "4.0.0-12" ]]
+[[ $(cd "$legacy_package" && bash -c 'source PKGBUILD; printf "%s-%s" "$pkgver" "$pkgrel"') == "4.0.0-13" ]]
 mapfile -t legacy_dependencies < <(
   cd "$legacy_package"
   bash -c 'source PKGBUILD; printf "%s\n" "${depends[@]}"'
