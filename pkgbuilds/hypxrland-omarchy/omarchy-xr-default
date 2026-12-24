@@ -1,0 +1,133 @@
+#!/bin/bash
+
+# omarchy:summary=Choose whether login starts HypXRland or stock Hyprland
+# omarchy:args=[on|fishfood|off|status]
+# omarchy:group=xr
+
+set -euo pipefail
+
+: "${HOME:?HOME must be set}"
+
+# Omarchy's login runs `uwsm start ... hyprland.desktop`, and uwsm looks in
+# ~/.local/share before /usr/share. The login does not load the user's profile,
+# so a custom XDG_DATA_HOME does not apply here.
+data_dir="$HOME/.local/share"
+entry="$data_dir/wayland-sessions/hyprland.desktop"
+# uwsm picks its Hyprland support by the program's file name, so the launcher
+# has to be called start-hyprland.
+launcher="$data_dir/hypxrland/session/start-hyprland"
+fishfood="$data_dir/hypxrland/fishfood-session-inner"
+packaged="${HYPXRLAND_SESSION_INNER:-/usr/lib/hypxrland-omarchy/session-inner}"
+marker="X-HypXR-Override"
+
+usage() {
+  echo "Usage: omarchy-xr-default [on|fishfood|off|status]"
+}
+
+die() {
+  echo "omarchy-xr-default: $1" >&2
+  exit 1
+}
+
+# current_mode - packaged, fishfood, off, or foreign (an entry we did not write)
+current_mode() {
+  local mode
+
+  if [[ ! -e $entry && ! -L $entry ]]; then
+    echo "off"
+    return
+  fi
+
+  mode=$(sed -n "s/^$marker=//p" "$entry" 2>/dev/null | head -n1) || true
+  case $mode in
+    packaged | fishfood) echo "$mode" ;;
+    *) echo "foreign" ;;
+  esac
+}
+
+# install_file <mode> <target> - atomically write stdin to target
+install_file() {
+  local temporary
+
+  mkdir -p "${2%/*}"
+  temporary=$(mktemp "${2%/*}/.${2##*/}.XXXXXX")
+  cat >"$temporary"
+  chmod "$1" "$temporary"
+  mv -fT "$temporary" "$2"
+}
+
+enable_mode() {
+  local mode="$1" name="$2" first="$3"
+
+  [[ $(current_mode) != "foreign" ]] ||
+    die "$entry was not written by this command; move it away first"
+  [[ $launcher =~ ^[A-Za-z0-9/._@+-]+$ ]] ||
+    die "the home directory path has characters a desktop entry cannot hold"
+
+  # uwsm fails the login outright when an entry's program is missing, so the
+  # entry runs this copy in the home directory. It outlives the package.
+  install_file 755 "$launcher" <<LAUNCHER
+#!/bin/sh
+# Written by omarchy-xr-default. Starts the first session that is installed.
+for inner in $first; do
+  [ -x "\$inner" ] && exec "\$inner"
+done
+exec /usr/bin/start-hyprland
+LAUNCHER
+
+  install_file 644 "$entry" <<ENTRY
+[Desktop Entry]
+Name=$name
+Comment=Written by omarchy-xr-default; remove with: omarchy-xr-default off
+Exec=$launcher
+DesktopNames=Hyprland
+Type=Application
+$marker=$mode
+ENTRY
+}
+
+next_login="This applies at the next login."
+
+case ${1:-status} in
+  on)
+    [[ -x $packaged ]] || die "$packaged is missing; reinstall hypxrland-omarchy"
+    enable_mode packaged "Hyprland (HypXRland)" "$packaged"
+    echo "Login will start HypXRland. $next_login"
+    ;;
+  fishfood)
+    [[ -x $fishfood ]] || die "$fishfood is not executable; run fishfood.sh gen-session first"
+    enable_mode fishfood "Hyprland (HypXRland fishfood)" "$fishfood $packaged"
+    echo "Login will start the HypXRland fishfood build. $next_login"
+    ;;
+  off)
+    case $(current_mode) in
+      off) echo "Login already starts stock Hyprland." ;;
+      foreign) die "$entry was not written by this command; leaving it alone" ;;
+      *)
+        # The launcher stays: the running session's units may still name it.
+        rm -f "$entry"
+        echo "Login will start stock Hyprland. $next_login"
+        ;;
+    esac
+    ;;
+  status)
+    mode=$(current_mode)
+    case $mode in
+      off) echo "off: login starts stock Hyprland" ;;
+      packaged) echo "on: login starts the packaged HypXRland" ;;
+      fishfood) echo "fishfood: login starts the HypXRland fishfood build" ;;
+      foreign) echo "unknown: $entry was not written by this command" ;;
+    esac
+    if [[ $mode == "packaged" || $mode == "fishfood" ]] && [[ ! -x $launcher ]]; then
+      echo "warning: $launcher is missing, so login will fail; run omarchy-xr-default on or off" >&2
+    fi
+    if [[ $mode == "fishfood" && ! -x $fishfood ]]; then
+      echo "warning: $fishfood is missing; login will use the packaged HypXRland" >&2
+    fi
+    ;;
+  -h | --help) usage ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac
