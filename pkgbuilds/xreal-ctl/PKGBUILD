@@ -14,8 +14,8 @@
 # 70-xreal.rules.
 
 pkgname=xreal-ctl
-pkgver=0.20261204.1.gbd3fbb5d8
-pkgrel=2
+pkgver=0.20261223.1.gb59b8e99b
+pkgrel=1
 pkgdesc='Display mode and brightness control for XREAL Air glasses'
 arch=('x86_64')
 url='https://github.com/AndrewGaspar/Hyprland'
@@ -34,9 +34,9 @@ makedepends=(
 optdepends=('monado-xreal: seat (uaccess) udev rules for the glasses')
 options=('!debug')
 
-_commit=bd3fbb5d8852da16937a072d340c5571766cb160
+_commit=b59b8e99b40faabbc6fd079cb2eeff21a384951f
 source=("hypxrland-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('da36eb2009a30df8fe6fdc609b22a11905e49d52452d11f5bbf4a7823b384dcf')
+sha256sums=('b3415b693790819d986089b269382cfbb65fbc8ae9b37e5cd2c22a00f0c443a9')
 
 prepare() {
   # The device rules come from monado-xreal, not the fork's 70-xreal.rules,
