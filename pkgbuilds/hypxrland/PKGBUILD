@@ -4,7 +4,7 @@ pkgbase=hypxrland
 # hypxrland-headers comes out of the same build: a plugin only loads into the
 # exact compositor build whose headers it was compiled against.
 pkgname=(hypxrland hypxrland-headers)
-pkgver=0.57.2.r506.gb59b8e99b
+pkgver=0.57.2.r574.gda32f72d3
 pkgrel=1
 pkgdesc='Hyprland-based spatial OpenXR compositor installed beside stable Hyprland'
 arch=('x86_64')
@@ -96,9 +96,10 @@ makedepends=(
   'wayland-protocols'
   'xorgproto'
 )
+optdepends=('rtkit: raise the compositor priority without a limits.d entry')
 options=('!debug')
 
-_commit=b59b8e99b40faabbc6fd079cb2eeff21a384951f
+_commit=da32f72d38bfa719fe005c681d18b52d5c04966a
 _glaze_commit=b518eec7a22e56ffa238b072c07f47efa7cea97f
 _udis86_commit=5336633af70f3917760a6d441ff02d93477b0c86
 source=(
@@ -108,7 +109,7 @@ source=(
   'hypxrland-session'
   'README.package.md'
 )
-sha256sums=('b3415b693790819d986089b269382cfbb65fbc8ae9b37e5cd2c22a00f0c443a9'
+sha256sums=('17aa48b56cd8a0ba7830250e0835c08c680804c026b3388aa8a31852649e0eec'
             '0d108903feb443df316fb53eaec2fd6c1c6d96b368562ad830debc5c6c29c304'
             '2f459fafa19535ef1be417bf7614e4f92475e5787d7ba76df20287cc29d1b5a9'
             '6ed32e1dc75e5e983964e12bd746cc0e31003d07e193e5b598291b3f8be7cce9'
@@ -127,10 +128,10 @@ build() {
   export GIT_COMMIT_HASH=$_commit
   export GIT_BRANCH=hypxrland
   export GIT_COMMIT_MESSAGE="packaged HypXRland snapshot ${_commit:0:10}"
-  export GIT_COMMIT_DATE=2026-12-23
+  export GIT_COMMIT_DATE=2026-12-29
   export GIT_DIRTY=clean
-  export GIT_TAG="v0.57.2-506-g${_commit:0:10}"
-  export GIT_COMMITS=8521
+  export GIT_TAG="v0.57.2-574-g${_commit:0:10}"
+  export GIT_COMMITS=8589
 
   cmake -S "Hyprland-$_commit" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
@@ -143,6 +144,7 @@ build() {
     -DNO_TESTS=ON \
     -DBUILD_TESTING=OFF \
     -DWITH_OPENXR=ON \
+    -DWITH_SRWEAVE=OFF \
     -DUSE_TRACY=OFF
 
   grep -q '^openxr_dep_FOUND:INTERNAL=1$' build/CMakeCache.txt
