@@ -20,7 +20,7 @@ depends=(
   'omarchy-hyprland-titlebars-hypxr'
   'omarchy>=4.6.0'
   'omarchy<4.7'
-  'xreal-ctl>=0.20261226.1.g5b400c468-1'
+  'xreal-ctl>=0.20261229.1.gda32f72d3-1'
 )
 makedepends=('desktop-file-utils')
 source=(

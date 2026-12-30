@@ -28,12 +28,12 @@ depends=(
   'libstdc++'
   'hyprlang'
   'hyprutils'
-  'hypxrland=0.57.2.r570.g5b400c468-1'
+  'hypxrland=0.57.2.r574.gda32f72d3-1'
   'omarchy-hyprland-titlebars'
 )
 makedepends=(
   'cmake'
-  'hypxrland-headers=0.57.2.r570.g5b400c468-1'
+  'hypxrland-headers=0.57.2.r574.gda32f72d3-1'
   'pkgconf'
 )
 options=('!lto' '!debug')
